@@ -34,6 +34,9 @@ public class Target : MonoBehaviour
             direction.y = -direction.y;
         }
 
+        position.x = Mathf.Clamp(position.x, -365f, 365f);
+        position.y = Mathf.Clamp(position.y, -202f, 202f);
+
         transform.localPosition = position;
     }
 
