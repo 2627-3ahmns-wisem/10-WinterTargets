@@ -5,12 +5,12 @@ public class TargetType
 {
     public string name;
     public int points;
-    public Color color;
+    public Sprite sprite;
+    public AudioClip hitSound;
 
-    public TargetType(string name, int points, Color color)
+    public TargetType(string name, int points)
     {
         this.name = name;
         this.points = points;
-        this.color = color;
     }
 }

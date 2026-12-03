@@ -35,5 +35,8 @@ Selbstzerstörung: Jede Zielscheibe verschwindet nach 2 Sekunden von selbst, wen
 
 ##Meine Ideen
 Ich will einen Timer hinzufügen damit man auch verlieren kann. Nach dem Sieg soll ein Neustart-Knopf erscheinen. Mit steigendem Punktestand soll das Spiel schneller werden.
+
+## Assets und Quellen
+Die Vektorgrafiken (Winterhintergrund, Schneemann, Geschenk und Eisblock) habe ich für diese Aufgabe mit KI erstellt. Sie liegen im Assets-Ordner. Es wurden keine fremden Dateien aus dem Internet verwendet. Für die Sounds habe ich Pixabay und Freesound benutzt.
 ## Unterricht
 Das vorhandene Spawning, der Score und der Sieg bei zehn Treffern sind **Ausgangscode**. Schüler:innen erweitern diese Mechaniken anhand der GitHub-Issues. Der Erstimport ist eine Ausgangsversion; keine Aufgaben sind vorweg implementiert.

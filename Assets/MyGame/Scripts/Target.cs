@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class Target : MonoBehaviour
@@ -6,6 +7,7 @@ public class Target : MonoBehaviour
 
     public int points = 10;
     public float speed = 100f;
+    public AudioClip hitSound;
 
     private bool alreadyHit = false;
     private Vector2 direction;
@@ -35,21 +37,41 @@ public class Target : MonoBehaviour
         transform.localPosition = position;
     }
 
-    public void Setup(int newPoints, Color newColor)
+    public void Setup(TargetType type)
     {
-        points = newPoints;
-        GetComponent<SpriteRenderer>().color = newColor;
+        points = type.points;
+        hitSound = type.hitSound;
+        GetComponent<SpriteRenderer>().sprite = type.sprite;
     }
 
     private void OnMouseDown()
     {
-        if (alreadyHit)
+        if (alreadyHit || !gameManager.gameRunning)
         {
             return;
         }
         alreadyHit = true;
 
         gameManager.AddScore(points);
+        AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
+        StartCoroutine(HitAnimation());
+    }
+
+    private IEnumerator HitAnimation()
+    {
+        GetComponent<Collider2D>().enabled = false;
+        SpriteRenderer spriteRenderer = GetComponent<SpriteRenderer>();
+        Vector3 startScale = transform.localScale;
+        float time = 0f;
+
+        while (time < 0.2f)
+        {
+            time += Time.deltaTime;
+            transform.localScale = startScale * (1f + time * 2f);
+            spriteRenderer.color = new Color(1f, 1f, 1f, 1f - time / 0.2f);
+            yield return null;
+        }
+
         Destroy(gameObject);
     }
 }

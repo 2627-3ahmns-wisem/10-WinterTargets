@@ -5,28 +5,30 @@ public class GameManager : MonoBehaviour
 {
     public GameObject target;
     public GameObject parentOfTargets;
-    public GameObject winSprite;
     public Text scoreText;
 
     public float roundTime = 60f;
-    public int winScore = 100;
 
     public TargetType[] targetTypes =
     {
-        new TargetType("Schneemann", 10, Color.white),
-        new TargetType("Geschenk", 20, new Color(1f, 0.35f, 0.35f)),
-        new TargetType("Eisblock", -10, new Color(0.45f, 0.8f, 1f))
+        new TargetType("Schneemann", 10),
+        new TargetType("Geschenk", 20),
+        new TargetType("Eisblock", -10)
     };
+
+    public bool gameRunning = false;
 
     private int score = 0;
     private float timeLeft = 0f;
-    private bool gameRunning = false;
 
     private void Start()
     {
-        scoreText.horizontalOverflow = HorizontalWrapMode.Overflow;
-        scoreText.verticalOverflow = VerticalWrapMode.Overflow;
-        scoreText.alignment = TextAnchor.UpperCenter;
+        foreach (TargetType type in targetTypes)
+        {
+            type.sprite = Resources.Load<Sprite>("Winter/" + type.name);
+            type.hitSound = Resources.Load<AudioClip>("Winter/" + type.name + "Treffer");
+        }
+
         StartRound();
     }
 
@@ -67,7 +69,6 @@ public class GameManager : MonoBehaviour
         score = 0;
         timeLeft = roundTime;
         gameRunning = true;
-        winSprite.SetActive(false);
         ShowScore();
 
         InvokeRepeating("Spawn", 1f, 1f);
@@ -78,12 +79,17 @@ public class GameManager : MonoBehaviour
         gameRunning = false;
         CancelInvoke("Spawn");
 
-        if (score >= winScore)
-        {
-            winSprite.SetActive(true);
-        }
+        int highscore = PlayerPrefs.GetInt("Highscore", 0);
 
-        scoreText.text = score + "\n<size=30>Ende</size>";
+        if (score > highscore)
+        {
+            PlayerPrefs.SetInt("Highscore", score);
+            scoreText.text = score + "\n<size=30>Ende – Neuer Highscore</size>";
+        }
+        else
+        {
+            scoreText.text = score + "\n<size=30>Ende – Highscore: " + highscore + "</size>";
+        }
     }
 
     private void ShowScore()
@@ -117,7 +123,7 @@ public class GameManager : MonoBehaviour
             type = targetTypes[1];
         }
 
-        newTarget.GetComponent<Target>().Setup(type.points, type.color);
+        newTarget.GetComponent<Target>().Setup(type);
     }
 
     public void AddScore(int value)
