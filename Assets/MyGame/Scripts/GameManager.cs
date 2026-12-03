@@ -84,11 +84,13 @@ public class GameManager : MonoBehaviour
         if (score > highscore)
         {
             PlayerPrefs.SetInt("Highscore", score);
-            scoreText.text = score + "\n<size=30>Ende – Neuer Highscore</size>";
+            PlayerPrefs.Save();
+            scoreText.text = score + "\n<size=30>Dein neuer Highscore ist: " + score + "</size>";
         }
         else
         {
-            scoreText.text = score + "\n<size=30>Ende – Highscore: " + highscore + "</size>";
+            int missing = highscore - score + 10;
+            scoreText.text = score + "\n<size=30>Noch " + missing + " Punkte bis zu einem neuen Highscore</size>";
         }
     }
 
