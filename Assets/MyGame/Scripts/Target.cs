@@ -51,7 +51,7 @@ public class Target : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (alreadyHit || !gameManager.gameRunning)
+        if (alreadyHit || !gameManager.gameRunning || gameManager.soundSettings.IsOpen())
         {
             return;
         }
@@ -64,7 +64,7 @@ public class Target : MonoBehaviour
             gameManager.StartPowerUp();
         }
 
-        AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
+        AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position, gameManager.soundSettings.SfxVolume());
         StartCoroutine(HitAnimation());
     }
 

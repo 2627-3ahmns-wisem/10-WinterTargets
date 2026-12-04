@@ -7,6 +7,7 @@ public class GameManager : MonoBehaviour
     public GameObject parentOfTargets;
     public Text scoreText;
     public Text timeText;
+    public SoundSettings soundSettings;
 
     public float roundTime = 60f;
     public float powerUpDuration = 5f;
@@ -38,7 +39,7 @@ public class GameManager : MonoBehaviour
 
     private void Update()
     {
-        if (Input.GetMouseButtonDown(0))
+        if (Input.GetMouseButtonDown(0) && !soundSettings.IsOpen())
         {
             gameObject.GetComponent<AudioSource>().Play();
         }
