@@ -8,6 +8,7 @@ public class Target : MonoBehaviour
     public int points = 10;
     public float speed = 100f;
     public AudioClip hitSound;
+    public bool isPowerUp = false;
 
     private bool alreadyHit = false;
     private Vector2 direction;
@@ -44,6 +45,7 @@ public class Target : MonoBehaviour
     {
         points = type.points;
         hitSound = type.hitSound;
+        isPowerUp = type.isPowerUp;
         GetComponent<SpriteRenderer>().sprite = type.sprite;
     }
 
@@ -56,6 +58,12 @@ public class Target : MonoBehaviour
         alreadyHit = true;
 
         gameManager.AddScore(points);
+
+        if (isPowerUp)
+        {
+            gameManager.StartPowerUp();
+        }
+
         AudioSource.PlayClipAtPoint(hitSound, Camera.main.transform.position);
         StartCoroutine(HitAnimation());
     }

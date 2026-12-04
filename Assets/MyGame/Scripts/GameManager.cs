@@ -8,18 +8,21 @@ public class GameManager : MonoBehaviour
     public Text scoreText;
 
     public float roundTime = 60f;
+    public float powerUpDuration = 5f;
 
     public TargetType[] targetTypes =
     {
         new TargetType("Schneemann", 10),
         new TargetType("Geschenk", 20),
-        new TargetType("Eisblock", -10)
+        new TargetType("Eisblock", -10),
+        new TargetType("Stern", 0, true)
     };
 
     public bool gameRunning = false;
 
     private int score = 0;
     private float timeLeft = 0f;
+    private float powerUpLeft = 0f;
 
     private void Start()
     {
@@ -42,6 +45,7 @@ public class GameManager : MonoBehaviour
         if (gameRunning)
         {
             timeLeft -= Time.deltaTime;
+            powerUpLeft -= Time.deltaTime;
 
             if (timeLeft <= 0f)
             {
@@ -68,6 +72,7 @@ public class GameManager : MonoBehaviour
 
         score = 0;
         timeLeft = roundTime;
+        powerUpLeft = 0f;
         gameRunning = true;
         ShowScore();
 
@@ -97,6 +102,11 @@ public class GameManager : MonoBehaviour
     private void ShowScore()
     {
         scoreText.text = score + "\n<size=30>" + Mathf.CeilToInt(timeLeft) + " s</size>";
+
+        if (powerUpLeft > 0f)
+        {
+            scoreText.text += "\n<size=30>Doppelte Punkte: " + Mathf.CeilToInt(powerUpLeft) + " s</size>";
+        }
     }
 
     private void Spawn()
@@ -112,17 +122,21 @@ public class GameManager : MonoBehaviour
         int roll = Random.Range(0, 100);
         TargetType type;
 
-        if (roll < 60)
+        if (roll < 55)
         {
             type = targetTypes[0];
         }
-        else if (roll < 90)
+        else if (roll < 85)
         {
             type = targetTypes[2];
         }
-        else
+        else if (roll < 95)
         {
             type = targetTypes[1];
+        }
+        else
+        {
+            type = targetTypes[3];
         }
 
         newTarget.GetComponent<Target>().Setup(type);
@@ -135,7 +149,23 @@ public class GameManager : MonoBehaviour
             return;
         }
 
+        if (powerUpLeft > 0f && value > 0)
+        {
+            value *= 2;
+        }
+
         score += value;
+        ShowScore();
+    }
+
+    public void StartPowerUp()
+    {
+        if (!gameRunning)
+        {
+            return;
+        }
+
+        powerUpLeft = powerUpDuration;
         ShowScore();
     }
 }

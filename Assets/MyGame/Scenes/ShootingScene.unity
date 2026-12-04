@@ -622,17 +622,26 @@ MonoBehaviour:
   parentOfTargets: {fileID: 958871934}
   scoreText: {fileID: 821733796}
   roundTime: 60
+  powerUpDuration: 5
   targetTypes:
   - name: Schneemann
     points: 10
+    isPowerUp: 0
     sprite: {fileID: 0}
     hitSound: {fileID: 0}
   - name: Geschenk
     points: 20
+    isPowerUp: 0
     sprite: {fileID: 0}
     hitSound: {fileID: 0}
   - name: Eisblock
     points: -10
+    isPowerUp: 0
+    sprite: {fileID: 0}
+    hitSound: {fileID: 0}
+  - name: Stern
+    points: 0
+    isPowerUp: 1
     sprite: {fileID: 0}
     hitSound: {fileID: 0}
   gameRunning: 0
