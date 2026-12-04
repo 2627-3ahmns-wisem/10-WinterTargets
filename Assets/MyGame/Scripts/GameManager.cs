@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
     public GameObject target;
     public GameObject parentOfTargets;
     public Text scoreText;
+    public Text timeText;
 
     public float roundTime = 60f;
     public float powerUpDuration = 5f;
@@ -84,24 +85,27 @@ public class GameManager : MonoBehaviour
         gameRunning = false;
         CancelInvoke("Spawn");
 
+        timeText.text = "";
+
         int highscore = PlayerPrefs.GetInt("Highscore", 0);
 
         if (score > highscore)
         {
             PlayerPrefs.SetInt("Highscore", score);
             PlayerPrefs.Save();
-            scoreText.text = score + "\n<size=30>Dein neuer Highscore ist: " + score + "</size>";
+            scoreText.text = "Score: " + score + "\n<size=30>Dein neuer Highscore ist: " + score + "</size>";
         }
         else
         {
             int missing = highscore - score + 10;
-            scoreText.text = score + "\n<size=30>Noch " + missing + " Punkte bis zu einem neuen Highscore</size>";
+            scoreText.text = "Score: " + score + "\n<size=30>Noch " + missing + " Punkte bis zu einem neuen Highscore</size>";
         }
     }
 
     private void ShowScore()
     {
-        scoreText.text = score + "\n<size=30>" + Mathf.CeilToInt(timeLeft) + " s</size>";
+        scoreText.text = "Score: " + score;
+        timeText.text = "Time: " + Mathf.CeilToInt(timeLeft);
 
         if (powerUpLeft > 0f)
         {
