@@ -58,6 +58,7 @@ public class Target : MonoBehaviour
         alreadyHit = true;
 
         gameManager.AddScore(points);
+        gameManager.RegisterHit();
 
         if (isPowerUp)
         {

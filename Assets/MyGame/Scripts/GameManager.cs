@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
 
     public float roundTime = 60f;
     public float powerUpDuration = 5f;
+    public int comboBonus = 5;
 
     public TargetType[] targetTypes =
     {
@@ -25,6 +26,9 @@ public class GameManager : MonoBehaviour
     private int score = 0;
     private float timeLeft = 0f;
     private float powerUpLeft = 0f;
+    private int combo = 0;
+    private bool hitThisClick = false;
+    private GameObject comboObject;
 
     private void Start()
     {
@@ -65,6 +69,16 @@ public class GameManager : MonoBehaviour
         }
     }
 
+    private void LateUpdate()
+    {
+        if (Input.GetMouseButtonDown(0) && gameRunning && !hitThisClick && !soundSettings.IsOpen() && !soundSettings.IsOverOpenButton())
+        {
+            combo = 0;
+        }
+
+        hitThisClick = false;
+    }
+
     private void StartRound()
     {
         foreach (Target oldTarget in FindObjectsByType<Target>(FindObjectsSortMode.None))
@@ -75,6 +89,7 @@ public class GameManager : MonoBehaviour
         score = 0;
         timeLeft = roundTime;
         powerUpLeft = 0f;
+        combo = 0;
         gameRunning = true;
         ShowScore();
 
@@ -161,6 +176,46 @@ public class GameManager : MonoBehaviour
 
         score += value;
         ShowScore();
+    }
+
+    public void RegisterHit()
+    {
+        hitThisClick = true;
+        combo++;
+
+        if (combo < 3)
+        {
+            return;
+        }
+
+        score += comboBonus;
+        ShowScore();
+
+        string message = "Combo x" + combo + "\n<size=24>+" + comboBonus + " Bonus</size>";
+
+        Destroy(comboObject);
+
+        comboObject = new GameObject("ComboText");
+        comboObject.transform.SetParent(parentOfTargets.transform, false);
+        comboObject.transform.localPosition = Vector3.zero;
+
+        Canvas comboCanvas = comboObject.AddComponent<Canvas>();
+        comboCanvas.overrideSorting = true;
+        comboCanvas.sortingOrder = 50;
+
+        Text comboText = comboObject.AddComponent<Text>();
+        comboText.font = scoreText.font;
+        comboText.fontSize = 40;
+        comboText.fontStyle = FontStyle.Bold;
+        comboText.alignment = TextAnchor.MiddleCenter;
+        comboText.horizontalOverflow = HorizontalWrapMode.Overflow;
+        comboText.verticalOverflow = VerticalWrapMode.Overflow;
+        comboText.raycastTarget = false;
+        comboText.color = new Color(1f, 0.78f, 0.1f);
+        comboText.text = message;
+
+        comboObject.AddComponent<Outline>().effectColor = new Color(0.11f, 0.21f, 0.34f);
+        Destroy(comboObject, 0.8f);
     }
 
     public void StartPowerUp()

@@ -58,6 +58,11 @@ public class SoundSettings : MonoBehaviour
         }
     }
 
+    public bool IsOverOpenButton()
+    {
+        return RectTransformUtility.RectangleContainsScreenPoint((RectTransform)openButton.transform, Input.mousePosition, Camera.main);
+    }
+
     public bool IsOpen()
     {
         return panel.activeSelf;
